@@ -1,0 +1,19 @@
+version: '3'
+
+tasks:
+
+  build-mac:
+    desc: Build the Go binary for macOS
+    cmds:
+      - GOOS=darwin GOARCH=amd64 go build -o build/mac/docx_text_to_html main.go
+
+  build-win:
+    desc: Build the Go binary for Windows
+    cmds:
+      - GOOS=windows GOARCH=arm64 go build -o build/win/docx_text_to_html.exe main.go
+
+  build:
+    desc: Build binaries for both macOS and Windows
+    deps: [build-mac, build-win]
+
+

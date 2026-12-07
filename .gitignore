@@ -1,0 +1,5 @@
+build/
+docx_files/
+output.csv
+*.exe
+.idea/
